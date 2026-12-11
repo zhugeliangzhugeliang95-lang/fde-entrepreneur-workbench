@@ -1,0 +1,11 @@
+import { cp, mkdir, rm, writeFile } from "node:fs/promises";
+import { build } from "esbuild";
+await rm("dist",{recursive:true,force:true});
+await mkdir("dist/server",{recursive:true});
+await mkdir("dist/client/_next",{recursive:true});
+await cp("public","dist/client",{recursive:true});
+await cp(".next/static","dist/client/_next/static",{recursive:true});
+await cp(".next/server/app/index.html","dist/client/index.html");
+await cp(".openai","dist/.openai",{recursive:true});
+await build({entryPoints:["src/server/worker.ts"],bundle:true,minify:true,format:"esm",platform:"browser",target:"es2022",external:["node:*"],conditions:["worker","browser","import"],loader:{".html":"text"},outfile:"dist/server/index.js"});
+await writeFile("dist/server/wrangler.json",JSON.stringify({name:"fde-workbench",main:"index.js",compatibility_date:"2026-05-15",compatibility_flags:["nodejs_compat"],assets:{directory:"../client",binding:"ASSETS"},no_bundle:true}));

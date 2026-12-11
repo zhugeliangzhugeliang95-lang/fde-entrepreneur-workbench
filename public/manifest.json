@@ -1,0 +1,12 @@
+{
+  "id": "/", "name": "FDE 创业者工作台", "short_name": "FDE 工作台",
+  "description": "查企业、排行程、跟进客户与试点项目。",
+  "lang": "zh-CN", "dir": "ltr", "start_url": "/", "scope": "/",
+  "display": "fullscreen", "display_override": ["fullscreen", "standalone"],
+  "background_color": "#101113", "theme_color": "#101113",
+  "icons": [
+    {"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
