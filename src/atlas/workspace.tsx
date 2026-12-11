@@ -1336,8 +1336,8 @@ export default function Workspace({ meta }: { meta: Summary }) {
             </p>
             {meta.openMapDownload && (
               <p>
-                <a className="textBtn" href={meta.openMapDownload} download>
-                  下载全国新增开放地图数据（含逐点出处）
+                <a className="textBtn" href={meta.openMapDownload} target="_blank" rel="noreferrer">
+                  查看 Geofabrik 中国开放地图数据
                 </a>
               </p>
             )}
