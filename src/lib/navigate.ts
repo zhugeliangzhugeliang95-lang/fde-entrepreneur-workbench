@@ -15,14 +15,14 @@ export function deskRoute(hash:string){
   const view=Object.keys(libraryPaths).find(key=>libraryPaths[key]===path);
   return view?{tab:view==="recap"?"me":"learn",view,id:new URLSearchParams(query).get("id")||"",field:false}:null;
 }
+export const workbenchOpportunityViews=["orders","jobs","cases","benchmarks"];
 export function href(tab:string,view="",id="") {
   if(tab==="me"&&view==="recap")return deskHref("recap",new URLSearchParams(id?{id}:undefined));
   if(tab==="learn"&&(view==="intel"||view==="fieldkit"))return deskHref(view,new URLSearchParams(id?{id}:undefined));
-  if(tab==="opportunities"&&view!=="orders"&&view!=="cases"){
+  if(tab==="opportunities"&&!workbenchOpportunityViews.includes(view)){
     if(view==="zhuhai")return fieldUrl("directory?province=广东&city=珠海");
-    return fieldUrl(id&&view!=="jobs"?"company/"+encodeURIComponent(id):["trip","points","mine","methods"].includes(view)?view:"directory");
+    return fieldUrl(id?"company/"+encodeURIComponent(id):["trip","points","mine","methods"].includes(view)?view:"directory");
   }
-  if(tab==="opportunities"&&view==="cases")return fieldUrl(id?"guide/"+encodeURIComponent(id):"methods?kind=case");
   if(tab==="learn"&&(!view||view==="visit_method"))return fieldUrl(id?"guide/"+encodeURIComponent(id):view?"methods?kind=method":"methods");
   const p=new URLSearchParams();
   if(tab!=="home")p.set("tab",tab);
